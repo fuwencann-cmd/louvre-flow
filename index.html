@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Louvre Flow — Case Study by 傅雯粲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#534AB7;--purple-light:#EEEDFE;--purple-mid:#AFA9EC;--teal:#1D9E75;--dark:#0f0f1a;--dark2:#1a1a2e;--dark3:#1e2240;--cream:#F8F6F0;--text:#1a1a1a;--muted:#888780;--border:rgba(0,0,0,0.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(248,246,240,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;letter-spacing:.04em}
+.nav-logo span{color:var(--purple)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-tag{font-size:11px;padding:4px 12px;border:1px solid var(--border);border-radius:20px;color:var(--muted)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 80px;position:relative;overflow:hidden;background:var(--dark)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(83,74,183,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(83,74,183,0.06) 1px,transparent 1px);background-size:60px 60px;z-index:1}
+.hero-glow{position:absolute;top:-20%;right:-10%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(83,74,183,0.22) 0%,transparent 70%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-mid);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--purple-mid)}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,96px);font-weight:300;color:#fff;line-height:1.0;letter-spacing:-.01em;margin-bottom:12px}
+.hero-title em{font-style:italic;color:var(--purple-mid)}
+.hero-subtitle{font-size:16px;color:rgba(255,255,255,0.42);font-weight:300;max-width:560px;line-height:1.65;margin-bottom:48px}
+.hero-meta{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:4px}
+.hero-stat-n{font-size:28px;font-weight:300;color:#fff;letter-spacing:-.02em}
+.hero-stat-l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.hero-divider{width:1px;height:40px;background:rgba(255,255,255,0.1)}
+.scroll-hint{position:absolute;bottom:32px;right:48px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.25);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(255,255,255,0.25),transparent);animation:sLine 2s ease-in-out infinite}
+@keyframes sLine{0%,100%{transform:scaleY(1);opacity:.25}50%{transform:scaleY(.6);opacity:.7}}
+section{padding:120px 48px}
+.sec-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sec-eyebrow::before{content:'';width:24px;height:1px;background:var(--purple)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.1;margin-bottom:24px}
+.sec-body{font-size:15px;color:var(--muted);line-height:1.75;max-width:640px}
+/* PROBLEM */
+.prob-section{background:#fff}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px}
+.pain-cards{display:flex;flex-direction:column;gap:16px}
+.pain-card{border:1px solid var(--border);border-radius:12px;padding:20px 24px;position:relative;overflow:hidden;transition:border-color .2s}
+.pain-card:hover{border-color:var(--purple-mid)}
+.pain-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--purple-light);position:absolute;top:10px;right:18px;line-height:1}
+.pain-title{font-size:14px;font-weight:500;margin-bottom:6px}
+.pain-quote{font-size:13px;color:var(--muted);line-height:1.6;font-style:italic}
+.pain-attr{font-size:11px;color:var(--purple);margin-top:8px}
+.comp-diagram{background:var(--dark);border-radius:16px;padding:28px;position:relative;height:280px}
+.comp-axis-x{position:absolute;bottom:52px;left:40px;right:24px;height:1px;background:rgba(255,255,255,0.12)}
+.comp-axis-y{position:absolute;bottom:28px;left:52px;top:28px;width:1px;background:rgba(255,255,255,0.12)}
+.comp-lbl-x{position:absolute;bottom:32px;right:24px;font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:.06em;text-transform:uppercase}
+.comp-lbl-y{position:absolute;top:28px;left:12px;font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:.04em;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
+.c-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.22);transform:translate(-50%,-50%)}
+.c-dot-lbl{position:absolute;font-size:9px;color:rgba(255,255,255,0.38);white-space:nowrap;transform:translate(-50%,8px)}
+.c-you{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--purple);transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(83,74,183,0.22)}
+.c-you-lbl{position:absolute;font-size:11px;font-weight:500;color:var(--purple-mid);white-space:nowrap;transform:translate(-50%,10px)}
+/* SCREENS */
+.screens-section{background:var(--dark);overflow:hidden}
+.screens-section .sec-title{color:#fff}
+.screens-section .sec-eyebrow{color:var(--purple-mid)}
+.screens-section .sec-eyebrow::before{background:var(--purple-mid)}
+.screens-section .sec-body{color:rgba(255,255,255,0.38)}
+.screens-nav{display:flex;gap:8px;margin:48px 0 56px;flex-wrap:wrap}
+.s-tab{padding:8px 18px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.38);background:transparent;transition:all .2s;letter-spacing:.02em}
+.s-tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.s-panel{display:none;animation:fadeIn .3s ease}
+.s-panel.active{display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.phone-wrap{flex-shrink:0}
+.phone-frame{width:244px;background:var(--dark2);border-radius:36px;border:2px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.55),0 0 0 1px rgba(255,255,255,0.04)}
+.s-info{flex:1;min-width:280px;padding-top:8px}
+.s-num{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;color:rgba(255,255,255,0.07);line-height:1;margin-bottom:-12px}
+.s-name{font-size:22px;font-weight:400;color:#fff;margin-bottom:6px}
+.s-goal{font-size:13px;color:var(--purple-mid);margin-bottom:24px}
+.dec-list{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.dec{display:flex;gap:12px;align-items:flex-start}
+.dec-n{width:22px;height:22px;border-radius:50%;background:rgba(83,74,183,0.2);border:1px solid rgba(83,74,183,0.35);color:var(--purple-mid);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.dec-t{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6}
+.dec-t strong{color:rgba(255,255,255,0.82);font-weight:500}
+.s-nav{display:flex;gap:10px;flex-wrap:wrap}
+.snv{padding:10px 20px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.45);background:transparent;transition:all .2s}
+.snv:hover{border-color:var(--purple);color:#fff}
+.snv.pri{background:var(--purple);border-color:var(--purple);color:#fff}
+.snv.pri:hover{background:#3C3489}
+/* PHONE UI */
+.p-sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:10px;color:rgba(255,255,255,0.4);font-weight:500}
+.p-sb-l{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:10px;color:#999;font-weight:500}
+.p-in{padding:0 16px 20px;background:var(--dark)}
+.prog{display:flex;gap:4px;padding:14px 0 16px}
+.ps{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,0.1)}
+.ps.a{background:var(--purple)}.ps.d{background:var(--purple-mid)}
+.s-lbl{font-size:10px;color:var(--purple-mid);font-weight:500;letter-spacing:.04em;margin-bottom:5px}
+.q-t{font-size:17px;font-weight:500;color:#fff;line-height:1.3;margin-bottom:3px}
+.q-s{font-size:11px;color:rgba(255,255,255,0.38);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chip{padding:7px 12px;border-radius:18px;font-size:11px;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.45);cursor:pointer;transition:all .15s}
+.chip.sel{background:var(--purple-light);border-color:var(--purple);color:#3C3489;font-weight:500}
+.time-row{display:flex;gap:7px;margin-bottom:18px}
+.tp{flex:1;padding:12px 5px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);text-align:center;cursor:pointer;transition:all .15s}
+.tp.sel{background:rgba(83,74,183,0.18);border-color:var(--purple)}
+.tp-n{font-size:13px;font-weight:500;color:#fff}
+.tp-l{font-size:9px;color:rgba(255,255,255,0.35);margin-top:2px}
+.tp.sel .tp-l{color:var(--purple-mid)}
+.tog-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,0.05)}
+.tog-row .tn{font-size:12px;font-weight:500;color:#fff}
+.tog-row .td{font-size:9px;color:rgba(255,255,255,0.3);margin-top:1px}
+.tog{width:32px;height:18px;border-radius:9px;background:rgba(255,255,255,0.14);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--purple)}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog.on::after{transform:translateX(14px)}
+.cta-btn{width:100%;padding:12px;background:var(--purple);color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;margin-top:10px;font-family:'DM Sans',sans-serif}
+.skip-t{display:block;text-align:center;font-size:11px;color:rgba(255,255,255,0.28);margin-top:10px;cursor:pointer}
+/* MAP */
+.map-area{position:relative;height:285px;background:var(--dark3);overflow:hidden}
+.alert-bar{position:absolute;top:8px;left:8px;right:8px;z-index:10;background:rgba(18,12,2,.94);border:1px solid #BA7517;border-radius:8px;padding:6px 8px;display:flex;align-items:center;gap:6px}
+.al-ic{width:16px;height:16px;border-radius:50%;background:#BA7517;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.al-tx{font-size:9px;color:#FAC775;line-height:1.4;flex:1}
+.al-bt{font-size:9px;font-weight:600;color:#EF9F27;border:1px solid #BA7517;border-radius:5px;padding:2px 6px;cursor:pointer;white-space:nowrap}
+.bs-l{background:#fff;border-radius:16px 16px 0 0;padding:0 14px 18px}
+.bsh{width:28px;height:2.5px;background:#ddd;border-radius:2px;margin:8px auto 12px}
+.rt-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.rt-t{font-size:14px;font-weight:500;color:#1a1a1a}
+.rt-m{font-size:10px;color:#999;margin-top:2px;display:flex;gap:6px}
+.regen{font-size:10px;color:var(--purple);border:1px solid var(--purple-mid);border-radius:7px;padding:4px 9px;background:var(--purple-light);cursor:pointer;flex-shrink:0}
+.st-row{display:flex;align-items:center;gap:8px;padding:5px 0;position:relative}
+.st-line{position:absolute;left:9px;top:24px;width:1px;height:calc(100% + 4px);background:rgba(0,0,0,0.09)}
+.snum{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#fff;flex-shrink:0}
+.si .sn{font-size:12px;font-weight:500;color:#1a1a1a}
+.si .sd{font-size:10px;color:#999}
+.cb{font-size:9px;font-weight:500;padding:2px 6px;border-radius:6px}
+.cb-lo{background:#EAF3DE;color:#3B6D11}.cb-me{background:#FAEEDA;color:#633806}.cb-hi{background:#FCEBEB;color:#791F1F}
+.st-btn{width:100%;padding:11px;background:var(--purple);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;margin-top:8px;font-family:'DM Sans',sans-serif}
+/* REROUTE */
+.recomp{background:#fff;padding:10px 14px 0}
+.rc-hdr{font-size:11px;font-weight:500;color:#999;margin-bottom:8px}
+.r-card{border:1px solid #eee;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.r-card.new-r{border-color:var(--purple);background:rgba(83,74,183,0.03)}
+.rl{font-size:9px;font-weight:600;color:#999;margin-bottom:3px}
+.rl.nl{color:var(--purple)}
+.r-row{display:flex;justify-content:space-between;align-items:center}
+.rn{font-size:12px;font-weight:500;color:#1a1a1a}
+.rm{font-size:10px;color:#999;margin-top:1px}
+.diff{font-size:9px;font-weight:500;padding:1px 6px;border-radius:5px;background:#EAF3DE;color:#3B6D11}
+.rnote{font-size:9px;color:#999;margin-top:3px}
+.btn-row2{display:flex;gap:6px;margin-top:10px}
+.btn-dismiss{flex:1;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:11px;color:#666;background:transparent;cursor:pointer;text-align:center;font-family:'DM Sans',sans-serif}
+.btn-accept{flex:2;padding:8px;border:none;border-radius:8px;font-size:11px;font-weight:500;color:#fff;background:var(--purple);cursor:pointer;text-align:center;font-family:'DM Sans',sans-serif}
+.rpreview{background:#f8f8f8;padding:10px 14px;border-top:1px solid #eee}
+/* ARTWORK */
+.cam-area{position:relative;height:168px;background:#1a1225;overflow:hidden}
+.bs-art{background:#fff;padding:0 14px 16px}
+.art-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;padding-top:2px}
+.art-t{font-size:14px;font-weight:500;color:#1a1a1a}
+.art-s{font-size:10px;color:#999;margin-top:1px}
+.ai-bdg{font-size:9px;font-weight:500;padding:3px 8px;border-radius:8px;background:var(--purple-light);color:#3C3489;display:flex;align-items:center;gap:4px;flex-shrink:0}
+.art-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.art-chip{font-size:10px;padding:4px 9px;border-radius:12px;border:1px solid #ddd;color:#666;cursor:pointer}
+.art-chip.sel{background:var(--purple-light);border-color:var(--purple);color:#3C3489;font-weight:500}
+.ai-lbl{font-size:9px;color:var(--purple);font-weight:500;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.ai-body{font-size:11px;color:#333;line-height:1.6}
+.art-inp{display:flex;align-items:center;gap:6px;border:1px solid #ddd;border-radius:18px;padding:7px 10px;margin-top:8px}
+.art-inp-t{flex:1;font-size:10px;color:#aaa}
+.mic{width:22px;height:22px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* RECAP */
+.recap-dark{background:var(--dark);padding:16px 14px 12px}
+.re-eye{font-size:9px;color:rgba(255,255,255,0.38);letter-spacing:.08em;margin-bottom:5px}
+.re-ttl{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:#fff;line-height:1.15;margin-bottom:3px}
+.re-date{font-size:10px;color:rgba(255,255,255,0.32)}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat-p{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:8px 6px;text-align:center}
+.stat-p .sp-n{font-size:16px;font-weight:500;color:#fff}
+.stat-p .sp-l{font-size:8px;color:rgba(255,255,255,0.35);margin-top:1px}
+.recap-body{background:#fff;padding:12px 14px 16px}
+.sec-l{font-size:9px;font-weight:500;color:#999;letter-spacing:.05em;margin-bottom:8px}
+.art-strip{display:flex;gap:7px}
+.art-mini{flex-shrink:0;width:58px}
+.art-thumb-m{width:58px;height:74px;border-radius:6px;overflow:hidden;margin-bottom:3px}
+.art-nm{font-size:9px;font-weight:500;color:#333;line-height:1.3}
+.art-tm{font-size:8px;color:#999}
+.moment-b{background:#f8f8f8;border-radius:8px;padding:8px 10px;margin-top:10px}
+.moment-q{font-size:9px;color:#999;margin-bottom:2px}
+.moment-a{font-size:10px;color:#333;font-weight:500;line-height:1.5}
+.share-inner{background:linear-gradient(135deg,#1a1035,#0d1a2a);border-radius:10px;padding:12px;margin:10px 14px;border:1px solid rgba(127,119,221,0.22)}
+.sh-eye{font-size:8px;color:rgba(175,169,236,0.55);letter-spacing:.06em;margin-bottom:4px}
+.sh-ttl{font-size:13px;font-weight:500;color:#fff;margin-bottom:2px}
+.sh-meta{font-size:8px;color:rgba(255,255,255,0.32);margin-bottom:8px}
+.sh-thumbs{display:flex;gap:4px;margin-bottom:8px}
+.sh-thumb{width:36px;height:44px;border-radius:5px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);overflow:hidden}
+.sh-stats{display:flex;gap:8px}
+.sh-st{flex:1;text-align:center}
+.sh-n{font-size:13px;font-weight:500;color:#AFA9EC}
+.sh-l{font-size:7px;color:rgba(255,255,255,0.32);margin-top:1px}
+/* PROCESS */
+.process-section{background:#fff}
+.flow-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:64px}
+.flow-step{padding:36px 28px;border:1px solid var(--border);position:relative;overflow:hidden;transition:background .2s}
+.flow-step:hover{background:var(--purple-light)}
+.fs-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:rgba(83,74,183,0.07);position:absolute;top:-8px;right:14px;line-height:1}
+.fs-icon{width:38px;height:38px;border-radius:10px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.fs-title{font-size:15px;font-weight:500;margin-bottom:8px}
+.fs-desc{font-size:13px;color:var(--muted);line-height:1.65}
+/* REFLECTION */
+.refl-section{background:var(--dark);color:#fff}
+.refl-section .sec-title{color:#fff}
+.refl-section .sec-eyebrow{color:var(--purple-mid)}
+.refl-section .sec-eyebrow::before{background:var(--purple-mid)}
+.refl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:64px}
+.refl-card{padding:36px 28px;border:1px solid rgba(255,255,255,0.05)}
+.rc-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple-mid);margin-bottom:14px}
+.rc-ttl{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;line-height:1.2;margin-bottom:14px}
+.rc-body{font-size:13px;color:rgba(255,255,255,0.42);line-height:1.7}
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,0.05);padding:48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.ft-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff}
+.ft-meta{font-size:12px;color:rgba(255,255,255,0.28);line-height:1.8;margin-top:6px}
+.ft-tag{font-size:11px;color:var(--purple-mid);letter-spacing:.06em}
+@media(max-width:768px){nav{padding:16px 24px}.nav-links{display:none}section{padding:80px 24px}.hero{padding:0 24px 64px}.prob-grid{grid-template-columns:1fr;gap:40px}.s-panel.active{flex-direction:column}.refl-grid{grid-template-columns:1fr}footer{padding:32px 24px;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Louvre <span>Flow</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#screens">Screens</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+  <div class="nav-tag">UX · AI Interaction · 2025</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Case Study · iOS Mobile App · Solo Project</div>
+    <h1 class="hero-title">Louvre<br><em>Flow</em></h1>
+    <p class="hero-subtitle">An AI-powered visit planner that reads real-time crowd data to generate personalised museum routes — and reroutes you before you hit a queue.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-n">5</span><span class="hero-stat-l">Core screens</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-n">9M+</span><span class="hero-stat-l">Annual visitors</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-n">35min</span><span class="hero-stat-l">Avg time saved</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-n">Figma</span><span class="hero-stat-l">Tool</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<section class="prob-section" id="problem">
+  <div class="sec-eyebrow">01 · Problem</div>
+  <h2 class="sec-title">9 million visitors.<br>Zero real-time intelligence.</h2>
+  <p class="sec-body">During my involvement in the Louvre Grand Colonnade renovation competition, I observed a central tension: the museum attracts 9 million visitors annually, yet the experience of navigating 72,000㎡ across three wings remains largely unchanged. Most visitors leave having missed what they came for.</p>
+  <div class="prob-grid">
+    <div class="pain-cards">
+      <div class="pain-card"><div class="pain-num">01</div><div class="pain-title">Navigation collapse</div><div class="pain-quote">"I spent 20 minutes just trying to find the Mona Lisa. By the time I got there I was too tired to care."</div><div class="pain-attr">— Sarah, 28, London · First visit</div></div>
+      <div class="pain-card"><div class="pain-num">02</div><div class="pain-title">Crowd blindness</div><div class="pain-quote">"There's no way to know where the queues are until you're already standing in them."</div><div class="pain-attr">— Kenji, 34, Tokyo · First visit</div></div>
+      <div class="pain-card"><div class="pain-num">03</div><div class="pain-title">Context vacuum</div><div class="pain-quote">"I stood in front of a painting for five minutes but had no idea what I was looking at."</div><div class="pain-attr">— Marie, 41, Montreal · Repeat visitor</div></div>
+    </div>
+    <div>
+      <div class="comp-diagram">
+        <div style="font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:8px">Competitive landscape</div>
+        <div class="comp-axis-x"></div><div class="comp-axis-y"></div>
+        <div class="comp-lbl-x">Real-time awareness →</div>
+        <div class="comp-lbl-y">Personalisation ↑</div>
+        <div class="c-dot" style="left:24%;bottom:66%"></div><div class="c-dot-lbl" style="left:24%;bottom:59%">Official app</div>
+        <div class="c-dot" style="left:19%;bottom:44%"></div><div class="c-dot-lbl" style="left:19%;bottom:37%">Museum.fr</div>
+        <div class="c-dot" style="left:36%;bottom:74%"></div><div class="c-dot-lbl" style="left:36%;bottom:67%">Museum Buddy</div>
+        <div class="c-dot" style="left:30%;bottom:56%"></div><div class="c-dot-lbl" style="left:30%;bottom:49%">Rick Steves</div>
+        <div class="c-you" style="left:80%;bottom:82%"></div>
+        <div class="c-you-lbl" style="left:80%;bottom:75%">Louvre Flow</div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:16px;line-height:1.65">No existing product combines live crowd intelligence with adaptive routing. <strong style="color:var(--text)">That's the gap.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="screens-section" id="screens">
+  <div class="sec-eyebrow">02 · Design</div>
+  <h2 class="sec-title">Five screens.<br>One coherent flow.</h2>
+  <p class="sec-body">From first preference to final memory — each screen addresses one pain point directly.</p>
+  <div class="screens-nav">
+    <button class="s-tab active" onclick="showScreen(0)">01 · Preferences</button>
+    <button class="s-tab" onclick="showScreen(1)">02 · Route overview</button>
+    <button class="s-tab" onclick="showScreen(2)">03 · Reroute flow</button>
+    <button class="s-tab" onclick="showScreen(3)">04 · Artwork guide</button>
+    <button class="s-tab" onclick="showScreen(4)">05 · Visit recap</button>
+  </div>
+
+  <!-- PANEL 0 -->
+  <div class="s-panel active" id="p0">
+    <div class="phone-wrap"><div class="phone-frame">
+      <div style="background:var(--dark)"><div class="p-sb"><span>9:41</span><span>LTE 100%</span></div></div>
+      <div class="p-in">
+        <div class="prog"><div class="ps d"></div><div class="ps a"></div><div class="ps"></div><div class="ps"></div></div>
+        <div class="s-lbl">STEP 2 OF 4 · PERSONALISE</div>
+        <div class="q-t">What brings you here today?</div>
+        <div class="q-s">We'll plan your route around what matters most.</div>
+        <div class="chips">
+          <div class="chip sel">Iconic masterpieces</div>
+          <div class="chip">Ancient civilisations</div>
+          <div class="chip sel">Renaissance art</div>
+          <div class="chip">Sculpture</div>
+          <div class="chip">Photography</div>
+          <div class="chip">Architecture</div>
+        </div>
+        <div style="font-size:12px;font-weight:500;color:#fff;margin-bottom:8px">How long do you have?</div>
+        <div class="time-row">
+          <div class="tp"><div class="tp-n">1h</div><div class="tp-l">Quick</div></div>
+          <div class="tp sel"><div class="tp-n">2h</div><div class="tp-l">Highlights</div></div>
+          <div class="tp"><div class="tp-n">½ day</div><div class="tp-l">Explorer</div></div>
+          <div class="tp"><div class="tp-n">All day</div><div class="tp-l">Deep dive</div></div>
+        </div>
+        <div class="tog-row"><div><div class="tn">Accessibility route</div><div class="td">Avoid stairs, elevators first</div></div><div class="tog"></div></div>
+        <div class="tog-row"><div><div class="tn">Avoid crowds</div><div class="td">Reroute around busy zones</div></div><div class="tog on"></div></div>
+        <button class="cta-btn">Generate my route →</button>
+        <span class="skip-t">I'll explore freely</span>
+      </div>
+    </div></div>
+    <div class="s-info">
+      <div class="s-num">01</div><div class="s-name">Preference Setup</div>
+      <div class="s-goal">Minimum friction, maximum personalisation signal</div>
+      <div class="dec-list">
+        <div class="dec"><div class="dec-n">1</div><div class="dec-t"><strong>4-step progress bar</strong> — shows users exactly where they are. Reduces onboarding anxiety at museum entrances.</div></div>
+        <div class="dec"><div class="dec-n">2</div><div class="dec-t"><strong>Chips over dropdowns</strong> — multi-select tags require zero learning curve. Tapping beats scrolling when you're standing at a museum entrance.</div></div>
+        <div class="dec"><div class="dec-n">3</div><div class="dec-t"><strong>Time as labels, not minutes</strong> — "Highlights" is more intuitive than "120 min" for a first-time visitor.</div></div>
+        <div class="dec"><div class="dec-n">4</div><div class="dec-t"><strong>"Avoid crowds" default ON</strong> — directly addresses pain point #1 without requiring any action. The product protects you before you ask.</div></div>
+        <div class="dec"><div class="dec-n">5</div><div class="dec-t"><strong>Escape hatch</strong> — "I'll explore freely" preserves autonomy without blocking the primary CTA.</div></div>
+      </div>
+      <div class="s-nav"><button class="snv pri" onclick="showScreen(1)">Next screen →</button></div>
+    </div>
+  </div>
+
+  <!-- PANEL 1 -->
+  <div class="s-panel" id="p1">
+    <div class="phone-wrap"><div class="phone-frame">
+      <div style="background:var(--dark)"><div class="p-sb"><span>9:48</span><span>LTE 87%</span></div></div>
+      <div class="map-area">
+        <svg width="100%" height="285" viewBox="0 0 244 285">
+          <rect x="14" y="12" width="62" height="46" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <rect x="86" y="12" width="82" height="46" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <rect x="178" y="12" width="52" height="46" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <rect x="14" y="70" width="50" height="86" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <rect x="74" y="70" width="70" height="86" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <rect x="154" y="70" width="76" height="86" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <rect x="14" y="168" width="104" height="56" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <rect x="128" y="168" width="102" height="56" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <ellipse cx="130" cy="113" rx="38" ry="28" fill="rgba(226,75,74,0.28)"/>
+          <ellipse cx="130" cy="113" rx="22" ry="16" fill="rgba(226,75,74,0.2)"/>
+          <ellipse cx="40" cy="195" rx="28" ry="20" fill="rgba(239,159,39,0.2)"/>
+          <ellipse cx="192" cy="110" rx="24" ry="18" fill="rgba(99,153,34,0.18)"/>
+          <path d="M60 195 C60 158,74 128,74 113" fill="none" stroke="#7F77DD" stroke-width="2.2" stroke-dasharray="6 3" stroke-linecap="round"/>
+          <path d="M74 113 C74 60,127 36,127 35" fill="none" stroke="#7F77DD" stroke-width="2.2" stroke-dasharray="6 3" stroke-linecap="round"/>
+          <path d="M127 35 C166 35,192 68,192 92" fill="none" stroke="#7F77DD" stroke-width="2.2" stroke-dasharray="6 3" stroke-linecap="round"/>
+          <circle cx="60" cy="195" r="10" fill="#534AB7" stroke="#fff" stroke-width="1.8"/><text x="60" y="199" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">1</text>
+          <circle cx="74" cy="113" r="10" fill="#534AB7" stroke="#fff" stroke-width="1.8"/><text x="74" y="117" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">2</text>
+          <circle cx="127" cy="35" r="10" fill="#534AB7" stroke="#fff" stroke-width="1.8"/><text x="127" y="39" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">3</text>
+          <circle cx="192" cy="92" r="10" fill="#1D9E75" stroke="#fff" stroke-width="1.8"/><text x="192" y="96" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">4</text>
+          <circle cx="120" cy="152" r="6" fill="#4FC3F7" stroke="#fff" stroke-width="2"/>
+          <circle cx="120" cy="152" r="13" fill="rgba(79,195,247,0.17)"/>
+          <text x="130" y="120" text-anchor="middle" font-size="7.5" fill="rgba(226,75,74,0.9)" font-weight="600">BUSY</text>
+          <g style="font-size:7.5px;fill:rgba(255,255,255,0.38)">
+            <text x="42" y="210">Venus de Milo</text>
+            <text x="56" y="129">Mona Lisa</text>
+            <text x="127" y="29" text-anchor="middle">Winged Victory</text>
+            <text x="192" y="88" text-anchor="middle">Vermeer</text>
+          </g>
+        </svg>
+        <div class="alert-bar"><div class="al-ic"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M5 1L9.5 9H.5Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><line x1="5" y1="4.5" x2="5" y2="6.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="5" cy="7.8" r=".5" fill="#fff"/></svg></div><div class="al-tx">Mona Lisa hall crowded — rerouting stop 2</div><div class="al-bt">Reroute</div></div>
+        <div style="position:absolute;bottom:8px;left:10px;display:flex;gap:6px">
+          <div style="display:flex;align-items:center;gap:3px"><div style="width:7px;height:7px;border-radius:50%;background:rgba(226,75,74,0.7)"></div><span style="font-size:8px;color:rgba(255,255,255,0.42)">Busy</span></div>
+          <div style="display:flex;align-items:center;gap:3px"><div style="width:7px;height:7px;border-radius:50%;background:rgba(239,159,39,0.6)"></div><span style="font-size:8px;color:rgba(255,255,255,0.42)">Moderate</span></div>
+          <div style="display:flex;align-items:center;gap:3px"><div style="width:7px;height:7px;border-radius:50%;background:rgba(99,153,34,0.6)"></div><span style="font-size:8px;color:rgba(255,255,255,0.42)">Quiet</span></div>
+        </div>
+      </div>
+      <div class="bs-l"><div class="bsh"></div>
+        <div class="rt-hdr"><div><div class="rt-t">Your 2h highlights route</div><div class="rt-m"><span>4 stops</span><span>·</span><span>2.1 km</span><span>·</span><span>Renaissance</span></div></div><div class="regen">Regenerate</div></div>
+        <div class="st-row"><div class="st-line"></div><div class="snum" style="background:#534AB7">1</div><div class="si"><div class="sn">Venus de Milo</div><div class="sd">Denon · ~20 min</div></div><span class="cb cb-me">Moderate</span></div>
+        <div class="st-row"><div class="st-line"></div><div class="snum" style="background:#534AB7">2</div><div class="si"><div class="sn">Mona Lisa</div><div class="sd">Sully · ~15 min</div></div><span class="cb cb-hi">Busy now</span></div>
+        <div class="st-row"><div class="st-line"></div><div class="snum" style="background:#534AB7">3</div><div class="si"><div class="sn">Winged Victory</div><div class="sd">Daru · ~25 min</div></div><span class="cb cb-lo">Quiet</span></div>
+        <div class="st-row"><div class="snum" style="background:#1D9E75">4</div><div class="si"><div class="sn">Vermeer Room</div><div class="sd">Richelieu · ~20 min</div></div><span class="cb cb-lo">Quiet</span></div>
+        <button class="st-btn">Start navigation →</button>
+      </div>
+    </div></div>
+    <div class="s-info">
+      <div class="s-num">02</div><div class="s-name">Route Overview</div>
+      <div class="s-goal">Spatial awareness meets real-time intelligence</div>
+      <div class="dec-list">
+        <div class="dec"><div class="dec-n">1</div><div class="dec-t"><strong>Dark map + heat overlay</strong> — dark base reduces cognitive noise; red/amber/green heat is universally readable without memorising a legend.</div></div>
+        <div class="dec"><div class="dec-n">2</div><div class="dec-t"><strong>Bottom sheet, not full overlay</strong> — map stays visible while browsing stops. Users maintain spatial orientation at all times.</div></div>
+        <div class="dec"><div class="dec-n">3</div><div class="dec-t"><strong>Proactive alert banner</strong> — reroute warning before the user reaches the crowded zone. Gives agency instead of surprise.</div></div>
+        <div class="dec"><div class="dec-n">4</div><div class="dec-t"><strong>Crowd badge per stop</strong> — real-time status inline so users can make micro-decisions without leaving the screen.</div></div>
+        <div class="dec"><div class="dec-n">5</div><div class="dec-t"><strong>Green stop 4</strong> — colour signals that AI picked a quieter alternative. Builds trust in the system's intelligence.</div></div>
+      </div>
+      <div class="s-nav"><button class="snv" onclick="showScreen(0)">← Previous</button><button class="snv pri" onclick="showScreen(2)">Next screen →</button></div>
+    </div>
+  </div>
+
+  <!-- PANEL 2 -->
+  <div class="s-panel" id="p2">
+    <div class="phone-wrap"><div class="phone-frame">
+      <div style="background:#fff"><div class="p-sb-l"><span>9:51</span><span>LTE 87%</span></div></div>
+      <div class="recomp">
+        <div class="rc-hdr">Route comparison</div>
+        <div class="r-card"><div class="rl">Current route</div><div class="r-row"><div><div class="rn">Stop 2: Mona Lisa</div><div class="rm">Sully Wing · est. 40+ min wait</div></div><span class="cb cb-hi">Busy</span></div></div>
+        <div class="r-card new-r"><div class="rl nl">AI suggestion</div><div class="r-row"><div><div class="rn">Stop 2: Dutch Masters</div><div class="rm">Richelieu · saves ~35 min</div></div><span class="diff">-35 min</span></div><div class="rnote">Mona Lisa moved to Stop 4 — quieter at 11:30am</div></div>
+        <div class="btn-row2"><div class="btn-dismiss">Keep original</div><div class="btn-accept">Accept new route</div></div>
+      </div>
+      <div class="rpreview">
+        <div style="font-size:10px;font-weight:500;color:#333;margin-bottom:8px">Updated route preview</div>
+        <div class="st-row"><div class="st-line" style="background:#ddd"></div><div class="snum" style="background:#1D9E75">1</div><div class="si"><div class="sn" style="color:#333">Venus de Milo</div><div class="sd">Denon · current</div></div><span class="cb cb-me">Moderate</span></div>
+        <div class="st-row"><div class="st-line" style="background:#ddd"></div><div class="snum" style="background:#1D9E75">2</div><div class="si"><div class="sn" style="color:#333">Dutch Masters <span style="font-size:8px;background:#534AB7;color:#fff;padding:1px 4px;border-radius:3px;margin-left:2px">NEW</span></div><div class="sd">Richelieu · quiet</div></div><span class="cb cb-lo">Quiet</span></div>
+        <div class="st-row" style="opacity:.45"><div class="st-line" style="background:#ddd"></div><div class="snum" style="background:#aaa">3</div><div class="si"><div class="sn" style="color:#333">Winged Victory</div><div class="sd">~25 min</div></div></div>
+        <div class="st-row" style="opacity:.35"><div class="snum" style="background:#aaa">4</div><div class="si"><div class="sn" style="color:#333">Mona Lisa</div><div class="sd">Later — less crowded</div></div></div>
+      </div>
+    </div></div>
+    <div class="s-info">
+      <div class="s-num">03</div><div class="s-name">Reroute Flow</div>
+      <div class="s-goal">Designing AI intervention that earns trust</div>
+      <div class="dec-list">
+        <div class="dec"><div class="dec-n">1</div><div class="dec-t"><strong>Transparent AI reasoning</strong> — shows why the new route is better, not just that it is. Users don't reject suggestions they understand.</div></div>
+        <div class="dec"><div class="dec-n">2</div><div class="dec-t"><strong>Full updated route preview</strong> — users see exactly which stops change. No guesswork about what the AI modified.</div></div>
+        <div class="dec"><div class="dec-n">3</div><div class="dec-t"><strong>Reversible by default</strong> — 30-second undo after accepting. Reduces the perceived cost of saying yes to AI.</div></div>
+        <div class="dec"><div class="dec-n">4</div><div class="dec-t"><strong>Proactive, not reactive</strong> — alert triggers 2 min before the crowded zone. Timing is a core design decision, not an implementation detail.</div></div>
+      </div>
+      <div style="margin-bottom:20px;padding:14px;background:rgba(83,74,183,0.1);border-radius:10px;border:1px solid rgba(83,74,183,0.18)">
+        <div style="font-size:11px;font-weight:500;color:#fff;margin-bottom:4px">Design principle</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6">AI should assist autonomy, not replace it. Every intervention must show its reasoning and offer a way out.</div>
+      </div>
+      <div class="s-nav"><button class="snv" onclick="showScreen(1)">← Previous</button><button class="snv pri" onclick="showScreen(3)">Next screen →</button></div>
+    </div>
+  </div>
+
+  <!-- PANEL 3 -->
+  <div class="s-panel" id="p3">
+    <div class="phone-wrap"><div class="phone-frame">
+      <div style="background:#0f0f1a"><div class="p-sb"><span>10:14</span><span>LTE 87%</span></div></div>
+      <div class="cam-area">
+        <svg width="100%" height="168" viewBox="0 0 244 168">
+          <rect width="244" height="168" fill="#1a1225"/>
+          <rect x="24" y="16" width="196" height="136" rx="2" fill="#3d2040" opacity=".85"/>
+          <ellipse cx="122" cy="65" rx="28" ry="33" fill="#f5d5a0" opacity=".8"/>
+          <rect x="102" y="96" width="40" height="50" rx="2" fill="#2a3870" opacity=".65"/>
+          <path d="M72 148 Q122 128 172 148" fill="#1a1030" opacity=".6"/>
+          <rect x="28" y="20" width="36" height="44" rx="2" fill="#2d4a2d" opacity=".38"/>
+          <rect x="180" y="22" width="36" height="42" rx="2" fill="#4a3a20" opacity=".38"/>
+          <rect x="24" y="16" width="196" height="136" rx="2" fill="none" stroke="rgba(29,158,117,0.85)" stroke-width="1.5"/>
+          <rect x="24" y="16" width="12" height="12" rx="1" fill="none" stroke="rgba(29,158,117,1)" stroke-width="2"/>
+          <rect x="208" y="16" width="12" height="12" rx="1" fill="none" stroke="rgba(29,158,117,1)" stroke-width="2"/>
+          <rect x="24" y="140" width="12" height="12" rx="1" fill="none" stroke="rgba(29,158,117,1)" stroke-width="2"/>
+          <rect x="208" y="140" width="12" height="12" rx="1" fill="none" stroke="rgba(29,158,117,1)" stroke-width="2"/>
+          <rect x="52" y="155" width="140" height="10" rx="5" fill="rgba(29,158,117,0.15)" stroke="rgba(29,158,117,0.4)" stroke-width="0.5"/>
+          <rect x="52" y="155" width="108" height="10" rx="5" fill="rgba(29,158,117,0.55)"/>
+          <text x="122" y="162.5" text-anchor="middle" font-size="7" fill="#fff" font-weight="500">Confidence 96%</text>
+        </svg>
+      </div>
+      <div class="bs-art">
+        <div class="art-hdr"><div><div class="art-t">Portrait of a Woman</div><div class="art-s">Jan Vermeer · c. 1665 · Richelieu Wing</div></div><div class="ai-bdg"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><circle cx="4" cy="4" r="3" stroke="#534AB7" stroke-width="1.2"/><path d="M4 2.5v1.5l1 1" stroke="#534AB7" stroke-width="1" stroke-linecap="round"/></svg>AI guide</div></div>
+        <div class="art-chips"><div class="art-chip sel">Story</div><div class="art-chip">Technique</div><div class="art-chip">Context</div><div class="art-chip">Fun facts</div></div>
+        <div class="ai-lbl"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1l1 2.2 2.3.7-1.7 1.6.4 2.5L4.5 6.8 2.5 8l.4-2.5L1.2 3.9l2.3-.7Z" fill="#534AB7"/></svg>Louvre Flow AI</div>
+        <div class="ai-body">This intimate portrait captures a young woman in quiet contemplation. Vermeer's mastery of natural light — streaming from the left — gives her skin an almost luminous warmth you can only truly appreciate in person.</div>
+        <div class="art-inp"><div class="art-inp-t">Ask anything about this work...</div><div class="mic"><svg width="9" height="11" viewBox="0 0 9 11" fill="none"><rect x="2.5" y="0" width="4" height="6.5" rx="2" fill="#fff"/><path d="M0.5 5.5c0 2 1.8 3.5 4 3.5s4-1.5 4-3.5" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/><line x1="4.5" y1="9" x2="4.5" y2="11" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></div></div>
+      </div>
+    </div></div>
+    <div class="s-info">
+      <div class="s-num">04</div><div class="s-name">Artwork Guide</div>
+      <div class="s-goal">Multimodal entry, conversational depth</div>
+      <div class="dec-list">
+        <div class="dec"><div class="dec-n">1</div><div class="dec-t"><strong>Camera-first entry</strong> — users at museums don't want to type. Camera scan is the zero-tap default. Voice and text are for follow-up only.</div></div>
+        <div class="dec"><div class="dec-n">2</div><div class="dec-t"><strong>Confidence score</strong> — "96%" makes the AI accountable. Users trust systems that show their own uncertainty honestly.</div></div>
+        <div class="dec"><div class="dec-n">3</div><div class="dec-t"><strong>Tabbed content depth</strong> — Story / Technique / Context / Fun facts respects different users' cognitive load. Tourists read Story; enthusiasts go deeper.</div></div>
+        <div class="dec"><div class="dec-n">4</div><div class="dec-t"><strong>Suggested follow-ups</strong> — most users don't know what to ask. Pre-seeded questions lower the barrier to deeper conversation.</div></div>
+      </div>
+      <div class="s-nav"><button class="snv" onclick="showScreen(2)">← Previous</button><button class="snv pri" onclick="showScreen(4)">Next screen →</button></div>
+    </div>
+  </div>
+
+  <!-- PANEL 4 -->
+  <div class="s-panel" id="p4">
+    <div class="phone-wrap"><div class="phone-frame">
+      <div class="recap-dark">
+        <div class="p-sb" style="padding:10px 14px 8px"><span>12:09</span><span>LTE 87%</span></div>
+        <div class="re-eye">TODAY AT THE LOUVRE</div>
+        <div class="re-ttl">A Renaissance<br>afternoon</div>
+        <div class="re-date">Wed 12 March · 9:41 — 12:08</div>
+        <div class="stat-row">
+          <div class="stat-p"><div class="sp-n">4</div><div class="sp-l">Artworks</div></div>
+          <div class="stat-p"><div class="sp-n">2.1</div><div class="sp-l">km walked</div></div>
+          <div class="stat-p"><div class="sp-n">35</div><div class="sp-l">min saved</div></div>
+        </div>
+      </div>
+      <div class="recap-body">
+        <div class="sec-l">WHAT YOU SAW</div>
+        <div class="art-strip">
+          <div class="art-mini"><div class="art-thumb-m"><svg width="58" height="74" viewBox="0 0 58 74"><rect width="58" height="74" fill="#3d2040"/><ellipse cx="29" cy="23" rx="9" ry="12" fill="#f5d5a0" opacity=".8"/><rect x="17" y="34" width="24" height="34" rx="1" fill="#2a3870" opacity=".65"/></svg></div><div class="art-nm">Venus de Milo</div><div class="art-tm">20 min</div></div>
+          <div class="art-mini"><div class="art-thumb-m"><svg width="58" height="74" viewBox="0 0 58 74"><rect width="58" height="74" fill="#1a2a3a"/><ellipse cx="29" cy="22" rx="8" ry="10" fill="#e8c090" opacity=".85"/><rect x="9" y="31" width="40" height="38" rx="1" fill="#2a1a1a" opacity=".5"/></svg></div><div class="art-nm">Mona Lisa</div><div class="art-tm">12 min</div></div>
+          <div class="art-mini"><div class="art-thumb-m"><svg width="58" height="74" viewBox="0 0 58 74"><rect width="58" height="74" fill="#2a1a0a"/><path d="M8 70 L29 12 L50 70Z" fill="#c0a060" opacity=".6"/></svg></div><div class="art-nm">Winged Victory</div><div class="art-tm">25 min</div></div>
+          <div class="art-mini"><div class="art-thumb-m"><svg width="58" height="74" viewBox="0 0 58 74"><rect width="58" height="74" fill="#1a1a2a"/><ellipse cx="29" cy="25" rx="9" ry="12" fill="#f0d0a0" opacity=".8"/></svg></div><div class="art-nm">Vermeer</div><div class="art-tm">18 min</div></div>
+        </div>
+        <div class="moment-b"><div class="moment-q">You asked about Vermeer:</div><div class="moment-a">"Only ~34 Vermeers exist worldwide — you stood before one of just two in the Louvre."</div></div>
+      </div>
+      <div class="share-inner">
+        <div class="sh-eye">LOUVRE FLOW · VISIT MEMORY</div>
+        <div class="sh-ttl">A Renaissance afternoon</div>
+        <div class="sh-meta">12 March 2026 · 2h 27min · Paris</div>
+        <div class="sh-thumbs">
+          <div class="sh-thumb"><svg width="36" height="44" viewBox="0 0 36 44"><rect width="36" height="44" fill="#3d2040"/><ellipse cx="18" cy="16" rx="7" ry="9" fill="#f5d5a0" opacity=".7"/></svg></div>
+          <div class="sh-thumb"><svg width="36" height="44" viewBox="0 0 36 44"><rect width="36" height="44" fill="#1a2a3a"/><ellipse cx="18" cy="14" rx="7" ry="9" fill="#e8c090" opacity=".8"/></svg></div>
+          <div class="sh-thumb"><svg width="36" height="44" viewBox="0 0 36 44"><rect width="36" height="44" fill="#2a1a0a"/><path d="M6 40 L18 8 L30 40Z" fill="#c0a060" opacity=".6"/></svg></div>
+          <div class="sh-thumb" style="display:flex;align-items:center;justify-content:center"><span style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.32)">+1</span></div>
+        </div>
+        <div class="sh-stats">
+          <div class="sh-st"><div class="sh-n">4</div><div class="sh-l">artworks</div></div>
+          <div class="sh-st"><div class="sh-n">2.1km</div><div class="sh-l">walked</div></div>
+          <div class="sh-st"><div class="sh-n">35min</div><div class="sh-l">saved</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;padding:0 14px 16px">
+        <div style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;font-size:11px;color:#666;text-align:center;cursor:pointer">Save to photos</div>
+        <div style="flex:2;padding:9px;border:none;border-radius:10px;font-size:11px;font-weight:500;color:#fff;background:var(--purple);text-align:center;cursor:pointer">Share →</div>
+      </div>
+    </div></div>
+    <div class="s-info">
+      <div class="s-num">05</div><div class="s-name">Visit Recap</div>
+      <div class="s-goal">Turning data into memory</div>
+      <div class="dec-list">
+        <div class="dec"><div class="dec-n">1</div><div class="dec-t"><strong>AI-named visit</strong> — "A Renaissance afternoon" feels personal. AI infers the dominant theme from artworks seen, not from a template.</div></div>
+        <div class="dec"><div class="dec-n">2</div><div class="dec-t"><strong>"35 min saved" front and centre</strong> — quantifies product value at the moment of highest satisfaction. Reinforces retention intent.</div></div>
+        <div class="dec"><div class="dec-n">3</div><div class="dec-t"><strong>Saved Q&A moment</strong> — the Vermeer conversation resurfaces here. The product remembers what mattered to you, not just what you saw.</div></div>
+        <div class="dec"><div class="dec-n">4</div><div class="dec-t"><strong>Dark share card</strong> — optimised to look good as a screenshot. Share is a natural outcome, not a forced prompt. Logic borrowed from Spotify Wrapped.</div></div>
+      </div>
+      <div class="s-nav"><button class="snv" onclick="showScreen(3)">← Previous</button><button class="snv pri" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">See process →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section" id="process">
+  <div class="sec-eyebrow">03 · Process</div>
+  <h2 class="sec-title">How I got here.</h2>
+  <p class="sec-body">A full double-diamond process — grounded in real research from my involvement in the Louvre Grand Colonnade renovation competition.</p>
+  <div class="flow-steps">
+    <div class="flow-step"><div class="fs-num">01</div><div class="fs-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#534AB7" stroke-width="1.4"/><path d="M9 6v3l2 2" stroke="#534AB7" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="fs-title">Context research</div><div class="fs-desc">Leveraged first-hand knowledge from the Louvre Grand Colonnade competition. Analysed 9M annual visitor flow patterns across three-wing constraints.</div></div>
+    <div class="flow-step"><div class="fs-num">02</div><div class="fs-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7" r="4" stroke="#534AB7" stroke-width="1.4" fill="none"/><path d="M3 16c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#534AB7" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></div><div class="fs-title">User interviews</div><div class="fs-desc">5 in-depth interviews with international first-time visitors. Surfaced three consistent pain points: navigation collapse, crowd blindness, context vacuum.</div></div>
+    <div class="flow-step"><div class="fs-num">03</div><div class="fs-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="#534AB7" stroke-width="1.4"/><path d="M6 9h6M6 12h4" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="fs-title">Competitive analysis</div><div class="fs-desc">Mapped 4 existing products on a real-time awareness × personalisation matrix. Identified the gap: no product combined live crowd data with adaptive routing.</div></div>
+    <div class="flow-step"><div class="fs-num">04</div><div class="fs-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 15l4-4 3 3 5-7" stroke="#534AB7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fs-title">Information architecture</div><div class="fs-desc">Defined 4 core modules and one task flow: personalise → plan → navigate → learn → reflect. Architecture drove every subsequent design decision.</div></div>
+    <div class="flow-step"><div class="fs-num">05</div><div class="fs-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="3" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.4"/><rect x="10" y="3" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.4"/><rect x="3" y="10" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.4"/><rect x="10" y="10" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.4"/></svg></div><div class="fs-title">High-fidelity design</div><div class="fs-desc">5 core screens with full interaction states in Figma. Special focus on the reroute flow: 3 states built around one principle — AI assists, humans decide.</div></div>
+    <div class="flow-step"><div class="fs-num">06</div><div class="fs-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9l4 4 6-7" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fs-title">Usability testing</div><div class="fs-desc">Tested with 3 first-time Paris visitors. Two friction points surfaced and resolved: toggle visibility on preferences, and reroute banner persistence timing.</div></div>
+  </div>
+</section>
+
+<section class="refl-section" id="reflection">
+  <div class="sec-eyebrow">04 · Reflection</div>
+  <h2 class="sec-title">What I learned.</h2>
+  <p class="sec-body">The most interesting design problems in AI products aren't about the AI — they're about when and how it speaks.</p>
+  <div class="refl-grid">
+    <div class="refl-card"><div class="rc-lbl">What I learned</div><div class="rc-ttl">AI intervention is a trust problem, not a technology problem.</div><div class="rc-body">Users don't reject AI suggestions because they're wrong. They reject them because they don't understand why. Transparency in reasoning is a core UX requirement — showing "saves 35 min because Mona Lisa is quieter at 11:30am" changed perceived value fundamentally compared to a silent reroute.</div></div>
+    <div class="refl-card"><div class="rc-lbl">What I'd do differently</div><div class="rc-ttl">Research inside the museum, not just about it.</div><div class="rc-body">My interviews were retrospective — visitors recalling frustrations after the fact. In-context research with real navigation tasks inside the museum would capture the moment of confusion more accurately. Physical context changes behaviour: phone usage, attention span, and decision speed all differ when you're standing in a crowd.</div></div>
+    <div class="refl-card"><div class="rc-lbl">Next steps</div><div class="rc-ttl">Three things I'd build next.</div><div class="rc-body"><strong style="color:rgba(255,255,255,0.65)">01</strong> Indoor positioning prototype with actual BLE beacon data to validate the reroute timing logic.<br><br><strong style="color:rgba(255,255,255,0.65)">02</strong> A/B test on reroute alert duration — persistent vs timed. Does distance to the crowd affect preference?<br><br><strong style="color:rgba(255,255,255,0.65)">03</strong> Accessibility mode deep-dive with mobility-impaired users. The current toggle is a starting point, not a solution.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div><div class="ft-name">傅雯粲 · Wencan Fu</div><div class="ft-meta">UX / Interaction Design · Milano &amp; Chongqing<br>wencan.fu@mail.polimi.it</div></div>
+  <div class="ft-tag">Louvre Flow · Case Study · 2025</div>
+</footer>
+
+<script>
+function showScreen(idx){
+  for(var i=0;i<5;i++){
+    document.getElementById('p'+i).classList.toggle('active',i===idx);
+    document.querySelectorAll('.s-tab')[i].classList.toggle('active',i===idx);
+  }
+  document.getElementById('screens').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('sel')})});
+document.querySelectorAll('.tp').forEach(function(tp){tp.addEventListener('click',function(){tp.closest('.time-row').querySelectorAll('.tp').forEach(function(t){t.classList.remove('sel')});tp.classList.add('sel')})});
+document.querySelectorAll('.tog').forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('on')})});
+document.querySelectorAll('.art-chip').forEach(function(c){c.addEventListener('click',function(){c.closest('.art-chips').querySelectorAll('.art-chip').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel')})});
+</script>
+</body>
+</html>
